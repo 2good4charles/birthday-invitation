@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>90th Birthday Invitation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #fceabb, #f8b500);
+      color: #333;
+      text-align: center;
+    }
+    .container {
+      padding: 40px 20px;
+    }
+    h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-weight: normal;
+      margin-bottom: 30px;
+    }
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .details {
+      font-size: 1.2em;
+      line-height: 1.8;
+    }
+    .highlight {
+      font-weight: bold;
+      color: #f8b500;
+    }
+    .footer {
+      margin-top: 20px;
+      font-style: italic;
+    }
+    .btn {
+      margin-top: 20px;
+      display: inline-block;
+      padding: 12px 25px;
+      background: #f8b500;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #d99800;
+    }
+    .rsvp-form {
+      display: none;
+      margin-top: 20px;
+    }
+    input {
+      padding: 10px;
+      margin: 5px;
+      width: 80%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>You're Invited!</h1>
+    <h2>Celebrating a 90th Birthday</h2>
+
+    <div class="card">
+      <p class="details">
+        Join us as we celebrate the wonderful life of<br />
+        <span class="highlight" id="name">[Name of Celebrant]</span><br /><br />
+
+        <span class="highlight">Date:</span> <span id="date">[Insert Date]</span><br />
+        <span class="highlight">Time:</span> <span id="time">[Insert Time]</span><br />
+        <span class="highlight">Venue:</span> <span id="venue">[Insert Location]</span><br /><br />
+
+        Your presence will make this celebration even more special.
+      </p>
+
+      <button class="btn" onclick="showForm()">RSVP Now</button>
+
+      <div class="rsvp-form" id="form">
+        <h3>RSVP</h3>
+        <input type="text" id="guestName" placeholder="Your Name" required /><br />
+        <input type="number" id="guests" placeholder="Number of Guests" required /><br />
+        <button class="btn" onclick="submitRSVP()">Submit</button>
+      </div>
+
+      <p class="footer">With love and gratitude</p>
+    </div>
+  </div>
+
+  <script>
+    function showForm() {
+      document.getElementById('form').style.display = 'block';
+    }
+
+    function submitRSVP() {
+      const name = document.getElementById('guestName').value;
+      const guests = document.getElementById('guests').value;
+
+      if (name === '' || guests === '') {
+        alert('Please fill out all fields.');
+        return;
+      }
+
+      alert(`Thank you, ${name}! Your RSVP for ${guests} guest(s) has been received.`);
+
+      // Reset form
+      document.getElementById('guestName').value = '';
+      document.getElementById('guests').value = '';
+    }
+
+    // Example: Dynamically update details (optional)
+    document.getElementById('name').innerText = 'Inay';
+    document.getElementById('date').innerText = 'June 15, 2026';
+    document.getElementById('time').innerText = '5:00 PM';
+    document.getElementById('venue').innerText = 'Grand Ballroom, Manila';
+  </script>
+</body>
+</html>
+
